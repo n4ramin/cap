@@ -3,6 +3,7 @@ on:
   push:
     branches: ['main', 'stable-r', 'ci/**']
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -24,3 +25,5 @@ jobs:
           rustup component add clippy
           cargo test -p capcraft-android --lib
           cargo clippy -p capcraft-android --lib --tests -- -D warnings
+      - name: Verified native download
+        run: bash src/scripts/tests/verified-download.sh
