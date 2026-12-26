@@ -1,7 +1,8 @@
 name: Engine test
 on:
   push:
-    branches: ['ci/**']
+    branches: ['main', 'stable-r', 'ci/**']
+  pull_request:
 permissions:
   contents: read
 jobs:
